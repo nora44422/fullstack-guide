@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全栈表格分享站 - Node.js + SQLite 全栈开发与 CSV 图表工具</title>
+  <meta name="description" content="全栈表格分享站是一个零第三方依赖的全栈开发示例：前端用原生 JavaScript 解析 CSV 并绘制柱状图、折线图、饼图，后端使用 Node.js 原生 http，SQLite 按账号隔离存储数据，支持注册登录与专属分享链接。适合学习全栈是什么、前后端分离与数据库持久化。">
+  <meta name="keywords" content="全栈是什么,全栈开发,全栈入门,Node.js SQLite,CSV 图表,前后端分离,数据库持久化,在线表格分析,蓝桥杯刷题统计">
+  <meta name="author" content="全栈表格分享站">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="全栈表格分享站 - Node.js + SQLite 全栈开发示例">
+  <meta property="og:description" content="上传 CSV、画图、保存到 SQLite、生成专属链接，一次看懂前端、后端与数据库如何协作。">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://nora44422.github.io/fullstack-guide/">
+  <meta property="og:url" content="https://nora44422.github.io/fullstack-guide/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "全栈表格分享站",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "零第三方依赖的全栈示例项目：原生前端 CSV 图表、Node.js 后端接口、SQLite 按账号隔离存储，支持注册登录与专属分享链接。",
+    "inLanguage": "zh-CN",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+  <style>
+    :root { --bg:#f6f8fa; --card:#fff; --border:#e3e8ee; --text:#1f2937; --muted:#64748b; --blue:#2563eb; --teal:#0d9488; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+    .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+    header { background:var(--card); border-bottom:1px solid var(--border); padding:26px 0; }
+    h1 { font-size:27px; line-height:1.35; margin:0 0 10px; font-weight:600; letter-spacing:-0.3px; }
+    h2 { font-size:19px; margin:30px 0 10px; font-weight:600; }
+    h3 { font-size:15px; margin:18px 0 4px; font-weight:600; }
+    p { margin:0 0 12px; }
+    .lead { color:var(--muted); font-size:15px; margin:0; }
+    .tag { display:inline-block; font-size:12px; color:var(--teal); background:#f0fdfa; border:1px solid #c7f0e9; border-radius:999px; padding:2px 10px; margin-right:6px; }
+    main { padding:8px 0 36px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px 28px; margin-top:22px; }
+    .cta { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; border-radius:8px; padding:11px 22px; font-size:15px; font-weight:500; margin:10px 0; }
+    .cta:hover { background:#1d4ed8; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+    .box { border:1px solid var(--border); border-radius:10px; padding:14px 16px; background:#fafbfc; }
+    .box strong { display:block; color:var(--blue); margin-bottom:4px; }
+    code { font:13px ui-monospace,SFMono-Regular,Consolas,monospace; background:#f1f5f9; border:1px solid var(--border); border-radius:4px; padding:1px 5px; }
+    ul { padding-left:20px; margin:8px 0 14px; }
+    li { margin-bottom:6px; }
+    footer { border-top:1px solid var(--border); padding:20px 0 34px; color:var(--muted); font-size:13px; }
+    @media (max-width:700px) { .grid { grid-template-columns:1fr; } h1 { font-size:22px; } .panel { padding:18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="margin-bottom:10px">
+        <span class="tag">全栈入门</span><span class="tag">Node.js</span><span class="tag">SQLite</span><span class="tag">CSV 图表</span>
+      </div>
+      <h1>全栈表格分享站：一个能亲手跑起来的全栈开发示例</h1>
+      <p class="lead">上传 CSV、画图表、保存到数据库、生成专属链接——用最简单的方式看懂前端、后端和数据库是怎么配合的。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="panel">
+      <h2>在线体验</h2>
+      <p>这是一个真实运行的全栈 Web 应用，无需安装任何软件，打开网页注册账号即可使用。支持上传或粘贴 CSV 数据、切换柱状图 / 折线图 / 饼图、把数据保存进服务器数据库，并生成只有自己账号能访问的专属链接。</p>
+      <p><a class="cta" href="https://fullstack-chart-share.app.workbuddy.host/?sharecode=B4HS3T3GZ2" rel="noopener">打开全栈表格分享站 →</a></p>
+    </article>
+
+    <article class="panel">
+      <h2>全栈是什么？</h2>
+      <p>全栈（Full-stack）指一个人能够独立完成一个 Web 应用从用户界面到服务器、再到数据存储的全部开发工作。与之相对的是只做页面的前端开发，或只写服务器逻辑的后端开发。</p>
+      <p>一个典型的全栈应用由三层组成，用户点一下按钮，请求会依次穿过它们：</p>
+      <div class="grid">
+        <div class="box"><strong>前端（浏览器）</strong>用户直接看到和点击的界面。负责表单、图表渲染、交互，并通过 HTTP 请求把数据发给后端。常用技术：HTML、CSS、JavaScript、Vue、React。</div>
+        <div class="box"><strong>后端（服务器）</strong>运行在服务器上的程序。负责接收请求、校验登录身份、执行业务逻辑、读写数据库，再把结果返回前端。常用技术：Node.js、Java、Python、Go。</div>
+        <div class="box"><strong>数据库（持久化）</strong>专门保存数据的地方，用户关闭网页或重启服务后数据也不会丢失。常用技术：SQLite、MySQL、PostgreSQL、MongoDB。</div>
+      </div>
+      <p>再加上把项目部署到公网、让别人通过网址访问的「部署上线」环节，就构成了完整的全栈开发流程。</p>
+    </article>
+
+    <article class="panel">
+      <h2>这个项目的实现方式</h2>
+      <p>为了让初学者能看清每一层，项目刻意做到<strong>零第三方依赖</strong>：不引入框架、不需要 npm install，只用 Node.js 自带能力就能跑起来。</p>
+      <ul>
+        <li>前端：原生 HTML / CSS / JavaScript 解析 CSV，用 SVG 绘制柱状图、折线图和饼图，通过 <code>fetch()</code> 调用后端接口。</li>
+        <li>后端：Node.js 原生 <code>http</code> 模块提供 REST 接口，注册登录使用 <code>scrypt</code> 加盐哈希保存密码，会话存放在 HttpOnly Cookie 中。</li>
+        <li>数据库：Node.js 内置 <code>node:sqlite</code>，在 <code>datasets</code> 表中用 <code>owner_id</code> 字段隔离不同账号的数据；查询、修改、删除都强制带上当前用户条件。</li>
+        <li>部署：服务监听 <code>PORT</code> 与 <code>0.0.0.0</code>，可作为单端口 HTTP 服务直接发布到公网。</li>
+      </ul>
+      <p>数据互不干扰：不同账号注册的用户拥有各自独立的数据空间，A 上传的表格 B 看不到，也无法通过猜测链接读取或删除；未登录访问数据接口会返回 401，越权访问返回 404。</p>
+    </article>
+
+    <article class="panel">
+      <h2>常见问题</h2>
+      <h3>全栈开发需要学哪些东西？</h3>
+      <p>先掌握 HTML / CSS / JavaScript 做出可交互页面，再学一门后端语言（有 JS 基础的话选 Node.js 最顺），理解 HTTP 请求与响应、Cookie 与登录鉴权，最后学一种数据库（SQLite 或 MySQL）和基本的部署操作。</p>
+      <h3>纯前端和全栈的区别是什么？</h3>
+      <p>纯前端项目的数据通常只存在于当前浏览器，刷新或换设备就没了；全栈项目把数据经网络存到服务器数据库，可以实现登录、多人隔离、跨设备访问和分享链接。</p>
+      <h3>为什么用 SQLite？</h3>
+      <p>SQLite 是嵌入式数据库，不需要单独安装和启动数据库服务，数据就保存在一个文件里，非常适合学习全栈和小型项目，也是 Node.js 22 内置支持的方案。</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">全栈表格分享站 · 前端 + Node.js 后端 + SQLite 数据库 · 零第三方依赖的全栈教学示例</div>
+  </footer>
+</body>
+</html>

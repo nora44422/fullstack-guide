@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nora44422.github.io/fullstack-guide/sitemap.xml
